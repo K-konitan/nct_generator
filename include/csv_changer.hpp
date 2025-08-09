@@ -11,7 +11,7 @@ namespace csv_changer{
 
 class CsvChanger{
 private:
-    std::vector<std::string> split(std::string &input, char delimiter){
+    std::vector<std::string> split(const std::string &input, const char delimiter){
         std::istringstream stream(input);
         std::string field;
         std::vector<std::string> result;
@@ -23,7 +23,7 @@ public:
     CsvChanger(){
     }
 
-    void writef(std::string file_path, std::vector<std::vector<double>> &data){
+    void writef(const std::string &file_path, const std::vector<std::vector<float> > &data){
         std::time_t t = std::time(nullptr);
         std::tm* now = std::localtime(&t);
         
@@ -40,7 +40,7 @@ public:
         }
     }
 
-    void writed(std::string file_path, std::vector<std::vector<int>> &data){
+    void writed(const std::string &file_path, const std::vector<std::vector<int> > &data){
         std::time_t t = std::time(nullptr);
         std::tm* now = std::localtime(&t);
         
@@ -57,17 +57,17 @@ public:
         }
     }
 
-    void readf(std::string file_path, std::vector<std::vector<double>> &data){
-        std::ifstream ifs(file_path+".csv");
+    void readf(const std::string &file_path, std::vector<std::vector<float> > &data){
+        std::ifstream ifs(file_path);
         data.clear();
         if(ifs){
             std::string line;
         
             while(getline(ifs, line)){
-                std::vector<double> datvec;
+                std::vector<float> datvec;
                 std::vector<std::string> strvec = split(line, ',');
                 for(auto &&s : strvec){
-                    datvec.push_back(std::stod(s));
+                    datvec.push_back(std::stof(s));
                 }
                 data.push_back(datvec);
             }
