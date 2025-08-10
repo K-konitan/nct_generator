@@ -30,26 +30,27 @@ public:
         if(ofs){
             ofs << "#pragma once\n\n#include <vector>\n#include <nct_params.hpp>\n\nnamespace nct_table{\n\n";
             
-            ofs << "inline std::vector<nct::state_vec_t> new_positive_nct = {\n";
-            for(size_t i = 0; i < p_data.size(); i++){
-                ofs << "    {";
-                for(size_t j = 0; j < p_data.at(i).size() - 1; j++){
-                    ofs << std::setw(20) << std::right << p_data.at(i).at(j) << ',';
-                }
-                ofs << std::setw(20) << std::right << p_data.at(i).at(p_data.at(0).size() - 1);
-                ofs << "},\n";
+            ofs << "inline nct::nct_t new_nct = {\n";
+            ofs << "    {";
+            for(size_t i = p_data.size() - 1; i > 0; i--){
+                ofs << std::setw(20) << std::right << p_data.at(i).at(0) << ',';
             }
-            ofs << "};\n\n";
-
-            ofs << "inline std::vector<nct::state_vec_t> new_negative_nct = {" << '\n';
-            for(size_t i = 0; i < n_data.size(); i++){
-                ofs << "    {";
-                for(size_t j = 0; j < n_data.at(i).size() - 1; j++){
-                    ofs << std::setw(20) << std::right << n_data.at(i).at(j) << ',';
-                }
-                ofs << std::setw(20) << std::right << n_data.at(i).at(n_data.at(0).size() - 1);
-                ofs << "}," << '\n';
+            ofs << std::setw(20) << std::right << p_data.at(0).at(0) << "},\n";
+            ofs << "    {";
+            for(size_t i = p_data.size() - 1; i > 0; i--){
+                ofs << std::setw(20) << std::right << p_data.at(i).at(1) << ',';
             }
+            ofs << std::setw(20) << std::right << p_data.at(0).at(1) << "},\n";
+            ofs << "    {";
+            for(size_t i = 0; i < n_data.size() - 1; i++){
+                ofs << std::setw(20) << std::right << n_data.at(i).at(0) << ',';
+            }
+            ofs << std::setw(20) << std::right << n_data.at(n_data.size() - 1).at(0) << "},\n";
+            ofs << "    {";
+            for(size_t i = 0; i < n_data.size() - 1; i++){
+                ofs << std::setw(20) << std::right << n_data.at(i).at(1) << ',';
+            }
+            ofs << std::setw(20) << std::right << n_data.at(n_data.size() - 1).at(1) << "}\n";
             ofs << "};\n\n}";
         }
     }

@@ -54,7 +54,7 @@ int main(int argc, char *argv[]){
     for(size_t i = 0; i < n_csv.size(); i++){
         n_nct.push_back({n_csv.at(n_csv.size() - 1).at(0) - n_csv.at(i).at(0), -n_csv.at(i).at(1)});
     }
-
+    
     nct_dropper.write(file_path::file_out_path, p_nct, n_nct);
     // csv_changer.writef(file_path::file_out_path+"p", p_nct);
     // csv_changer.writef(file_path::file_out_path+"n", n_nct);
