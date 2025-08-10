@@ -1,3 +1,0 @@
-/Users/konishikoki/Documents/nct_generator/build/CMakeFiles/nct_generator.dir
-/Users/konishikoki/Documents/nct_generator/build/CMakeFiles/edit_cache.dir
-/Users/konishikoki/Documents/nct_generator/build/CMakeFiles/rebuild_cache.dir
