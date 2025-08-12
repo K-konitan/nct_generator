@@ -28,9 +28,9 @@ public:
         +'-'+std::to_string(now->tm_hour)+'-'+std::to_string(now->tm_min)+'-'+std::to_string(now->tm_sec)+".hpp");
         
         if(ofs){
-            ofs << "#pragma once\n\n#include <vector>\n#include <nct_params.hpp>\n\nnamespace nct_table{\n\n";
+            ofs << "#pragma once\n\n#include <vector>\n#include <tutmath/tutmath.hpp>\n\nnamespace nct_table{\n\n";
             
-            ofs << "inline nct::nct_t new_nct = {\n";
+            ofs << "inline tutmath::nct_t new_nct_table = {\n";
             ofs << "    {";
             for(size_t i = p_data.size() - 1; i > 0; i--){
                 ofs << std::setw(20) << std::right << p_data.at(i).at(0) << ',';
