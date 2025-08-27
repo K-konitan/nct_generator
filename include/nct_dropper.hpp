@@ -28,30 +28,30 @@ public:
         +'-'+std::to_string(now->tm_hour)+'-'+std::to_string(now->tm_min)+'-'+std::to_string(now->tm_sec)+".hpp");
         
         if(ofs){
-            ofs << "#pragma once\n\n#include <vector>\n#include <tutmath/tutmath.hpp>\n\nnamespace nct_table{\n\n";
+            ofs << "#pragma once\n\n#include <array>\n\nnamespace nct_table::new_nct_table{\n\n";
             
-            ofs << "inline tutmath::nct_t new_nct_table = {\n";
-            ofs << "    {";
+            ofs << "inline constexpr std::array<float, " << p_data.size() << "> p_error{";
             for(size_t i = p_data.size() - 1; i > 0; i--){
                 ofs << std::setw(20) << std::right << p_data.at(i).at(0) << ',';
             }
-            ofs << std::setw(20) << std::right << p_data.at(0).at(0) << "},\n";
-            ofs << "    {";
+            ofs << std::setw(20) << std::right << p_data.at(0).at(0) << "};\n";
+            ofs << "inline constexpr std::array<float, " << p_data.size() << "> p_vel{";
             for(size_t i = p_data.size() - 1; i > 0; i--){
                 ofs << std::setw(20) << std::right << p_data.at(i).at(1) << ',';
             }
-            ofs << std::setw(20) << std::right << p_data.at(0).at(1) << "},\n";
-            ofs << "    {";
+            ofs << std::setw(20) << std::right << p_data.at(0).at(1) << "};\n";
+            ofs << "inline constexpr std::array<float, " << n_data.size() << "> n_error{";
             for(size_t i = 0; i < n_data.size() - 1; i++){
                 ofs << std::setw(20) << std::right << n_data.at(i).at(0) << ',';
             }
-            ofs << std::setw(20) << std::right << n_data.at(n_data.size() - 1).at(0) << "},\n";
-            ofs << "    {";
+            ofs << std::setw(20) << std::right << n_data.at(n_data.size() - 1).at(0) << "};\n";
+            ofs << "inline constexpr std::array<float, " << n_data.size() << "> n_vel{";
             for(size_t i = 0; i < n_data.size() - 1; i++){
                 ofs << std::setw(20) << std::right << n_data.at(i).at(1) << ',';
             }
-            ofs << std::setw(20) << std::right << n_data.at(n_data.size() - 1).at(1) << "}\n";
-            ofs << "};\n\n}";
+            ofs << std::setw(20) << std::right << n_data.at(n_data.size() - 1).at(1) << "};\n";
+
+            ofs << "\n}";
         }
     }
 };
